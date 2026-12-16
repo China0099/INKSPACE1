@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INKSPACE | Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/Style.css">
+</head>
+<body>
+   
+
+    <nav>
+        <h2>INKSPACE</h2>
+
+        <dIv>
+            <a href="/">Home</a>
+            <a href="/Create">Create Post</a>
+            <a href="/about">About</a>
+        </dIv>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to INKSPACE</h1>
+        <p>Your space. Your stories. your voice.</p>
+
+    </section>
+
+    <section class="posts">
+        <h2>Lastest Blog Posts</h2>
+
+        <% posts.forEach(post => {  %>
+            <article>
+                <% if (post.image) { %> 
+                    <img src="<%= post.image %>" alt="Blog Post Image">
+                <% } %> 
+                <h3><%= post.title %></h3>
+                <p><%= post.content %></p>
+                <a href="/edit/<%= post.id %>">Edit Post</a>
+
+                <form action="/delete/<%= post.id %>" method="POST">
+                 <button type="submit">Delete Post</button>
+
+                </form>
+            </article>
+        <% }) %>
+    </section>
+</body>
+</html>

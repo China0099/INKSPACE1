@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post | INKSPACE</title>
+    <link rel="stylesheet" href="/Style.css">
+</head>
+<body>
+    <h1>Create a New Blog Post</h1>
+
+    <form action="/create" method="POST" class="post-form" enctype="multipart/form-data">
+        <label for="title">Post Title</label>
+
+        <input
+             type="text"
+             id="title"
+             name="title"
+             placeholder="Enter your blog title"
+        >
+
+        <label for="content">Blog Content</label>
+        <textarea 
+             name="content"
+             id="content"
+             placeholder="Write your story..."
+             rows="8"
+
+        ></textarea>
+
+        <label for="image">Upload an Image</label>
+
+        <input 
+             type="file"
+             id="image"
+             name="image"
+             accept="image/*"
+
+        >
+
+        <button type="submit">publish Post</button>
+
+
+    </form>
+</body>
+</html>
